@@ -1,0 +1,101 @@
+
+<?php
+session_start();
+?>
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Borang Permohonan</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-end gap-2 mb-4">
+        <button type="button" class="btn btn-primary">
+            Session
+        </button>
+
+        <button type="button" class="btn btn-primary">
+            Cookies
+        </button>
+
+        <button type="button" class="btn btn-primary">
+            MySQL
+        </button>
+    </div>
+
+    <h2 class="text-center mb-4">BORANG PERMOHONAN</h2>
+
+    <h5 class="mb-3">
+        Permohonan Bangun Awal Di Hari Cuti
+    </h5>
+
+    <form action="proses.php" method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">
+                Nama Penuh <span class="text-danger">*</span>
+            </label>
+
+            <input type="text" name="nama_penuh"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Nombor Kad Pengenalan
+                <span class="text-danger">*</span>
+            </label>
+
+            <input type="text" name="no_kp"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Alamat E-mel <span class="text-danger">*</span>
+            </label>
+
+            <input type="email" name="emel"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Tarikh Permohonan
+                <span class="text-danger">*</span>
+            </label>
+
+            <input type="date" name="tarikh_permohonan"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Sebab Permohonan
+                <span class="text-danger">*</span>
+            </label>
+
+            <textarea name="sebab_permohonan"
+                      class="form-control"
+                      rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">
+            Submit
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
