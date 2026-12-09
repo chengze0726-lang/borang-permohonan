@@ -16,6 +16,24 @@ if (isset($_SESSION['old_data'])) {
 
 } elseif ($paparan === 'mysql') {
 
+    $conn = new mysqli("localhost", "root", "", "db_permohonan");
+
+    if ($conn->connect_error) {
+        die("Database connection failed: " . $conn->connect_error);
+    }
+
+    $sql = "SELECT * FROM permohonan WHERE id = 1";
+
+    $result = $conn->query($sql);
+
+    if ($result && $result->num_rows > 0) {
+        $data = $result->fetch_assoc();
+    } else {
+        $data = [];
+    }
+
+    $conn->close();
+
 } elseif ($paparan === 'session') {
 
     $data = $_SESSION['session_data'] ?? [];
@@ -76,9 +94,12 @@ function errorMessage($name, $error) {
     </button>
     </form>
 
-    <button type="button" class="btn btn-primary">
+   <form action="index.php" method="GET">
+    <button type="submit" name="paparan"
+            value="mysql" class="btn btn-primary">
         MySQL
     </button>
+   </form>
 
     </div>
 
