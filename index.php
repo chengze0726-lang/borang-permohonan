@@ -1,10 +1,31 @@
 
 <?php
 session_start();
+
+$error = $_SESSION['error'] ?? [];
+$data = $_SESSION['old_data'] ?? [];
+
+unset($_SESSION['error']);
+unset($_SESSION['old_data']);
+
+function old($name, $data) {
+    return htmlspecialchars($data[$name] ?? '', ENT_QUOTES, 'UTF-8');
+}
+
+function errorMessage($name, $error) {
+    if (isset($error[$name])) {
+        return '<div class="text-danger small mt-1">'
+             . htmlspecialchars($error[$name], ENT_QUOTES, 'UTF-8')
+             . '</div>';
+    }
+
+    return '';
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="ms">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +40,7 @@ session_start();
 <div class="container mt-5">
 
     <div class="d-flex justify-content-end gap-2 mb-4">
+
         <button type="button" class="btn btn-primary">
             Session
         </button>
@@ -30,6 +52,7 @@ session_start();
         <button type="button" class="btn btn-primary">
             MySQL
         </button>
+
     </div>
 
     <h2 class="text-center mb-4">BORANG PERMOHONAN</h2>
@@ -40,53 +63,86 @@ session_start();
 
     <form action="proses.php" method="POST">
 
+        <!-- Nama Penuh -->
         <div class="mb-3">
+
             <label class="form-label">
                 Nama Penuh <span class="text-danger">*</span>
             </label>
 
-            <input type="text" name="nama_penuh"
-                   class="form-control">
+            <input type="text"
+                   name="nama_penuh"
+                   class="form-control <?= isset($error['nama_penuh']) ? 'is-invalid' : '' ?>"
+                   value="<?= old('nama_penuh', $data) ?>">
+
+            <?= errorMessage('nama_penuh', $error) ?>
+
         </div>
 
+        <!-- Nombor Kad Pengenalan -->
         <div class="mb-3">
+
             <label class="form-label">
                 Nombor Kad Pengenalan
                 <span class="text-danger">*</span>
             </label>
 
-            <input type="text" name="no_kp"
-                   class="form-control">
+            <input type="text"
+                   name="no_kp"
+                   class="form-control <?= isset($error['no_kp']) ? 'is-invalid' : '' ?>"
+                   value="<?= old('no_kp', $data) ?>">
+
+            <?= errorMessage('no_kp', $error) ?>
+
         </div>
 
+        <!-- E-mel -->
         <div class="mb-3">
+
             <label class="form-label">
                 Alamat E-mel <span class="text-danger">*</span>
             </label>
 
-            <input type="email" name="emel"
-                   class="form-control">
+            <input type="text"
+                   name="emel"
+                   class="form-control <?= isset($error['emel']) ? 'is-invalid' : '' ?>"
+                   value="<?= old('emel', $data) ?>">
+
+            <?= errorMessage('emel', $error) ?>
+
         </div>
 
+        <!-- Tarikh -->
         <div class="mb-3">
+
             <label class="form-label">
                 Tarikh Permohonan
                 <span class="text-danger">*</span>
             </label>
 
-            <input type="date" name="tarikh_permohonan"
-                   class="form-control">
+            <input type="date"
+                   name="tarikh_permohonan"
+                   class="form-control <?= isset($error['tarikh_permohonan']) ? 'is-invalid' : '' ?>"
+                   value="<?= old('tarikh_permohonan', $data) ?>">
+
+            <?= errorMessage('tarikh_permohonan', $error) ?>
+
         </div>
 
+        <!-- Sebab Permohonan -->
         <div class="mb-3">
+
             <label class="form-label">
                 Sebab Permohonan
                 <span class="text-danger">*</span>
             </label>
 
             <textarea name="sebab_permohonan"
-                      class="form-control"
-                      rows="4"></textarea>
+                      class="form-control <?= isset($error['sebab_permohonan']) ? 'is-invalid' : '' ?>"
+                      rows="4"><?= old('sebab_permohonan', $data) ?></textarea>
+
+            <?= errorMessage('sebab_permohonan', $error) ?>
+
         </div>
 
         <button type="submit" class="btn btn-success w-100">
