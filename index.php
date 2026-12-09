@@ -3,7 +3,10 @@
 session_start();
 
 $error = $_SESSION['error'] ?? [];
-$data = $_SESSION['old_data'] ?? [];
+
+$data = $_SESSION['old_data']
+        ?? $_SESSION['session_data']
+        ?? [];
 
 unset($_SESSION['error']);
 unset($_SESSION['old_data']);
@@ -41,17 +44,20 @@ function errorMessage($name, $error) {
 
     <div class="d-flex justify-content-end gap-2 mb-4">
 
-        <button type="button" class="btn btn-primary">
+    <form action="index.php" method="GET">
+        <button type="submit" name="paparan"
+                value="session" class="btn btn-primary">
             Session
         </button>
+    </form>
 
-        <button type="button" class="btn btn-primary">
-            Cookies
-        </button>
+    <button type="button" class="btn btn-primary">
+        Cookies
+    </button>
 
-        <button type="button" class="btn btn-primary">
-            MySQL
-        </button>
+    <button type="button" class="btn btn-primary">
+        MySQL
+    </button>
 
     </div>
 

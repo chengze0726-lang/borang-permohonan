@@ -70,7 +70,7 @@ if (!empty($error)) {
 }
 
 // Jika semua lengkap
-$_SESSION['old_data'] = $data;
+$_SESSION['session_data'] = $data;
 
 header("Location: index.php");
 exit();
