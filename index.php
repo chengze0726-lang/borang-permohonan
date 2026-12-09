@@ -4,7 +4,7 @@ session_start();
 
 $error = $_SESSION['error'] ?? [];
 
-$paparan = $_GET['paparan'] ?? 'session';
+$paparan = $_GET['paparan'] ?? '';
 
 if (isset($_SESSION['old_data'])) {
 
@@ -14,9 +14,15 @@ if (isset($_SESSION['old_data'])) {
 
     $data = json_decode($_COOKIE['permohonan'] ?? '', true) ?? [];
 
-} else {
+} elseif ($paparan === 'mysql') {
+
+} elseif ($paparan === 'session') {
 
     $data = $_SESSION['session_data'] ?? [];
+
+} else {
+
+    $data = [];
 
 }
 
@@ -79,7 +85,7 @@ function errorMessage($name, $error) {
     <h2 class="text-center mb-4">BORANG PERMOHONAN</h2>
 
     <h5 class="mb-3">
-        Permohonan Bangun Awal Di Hari Cuti
+        Permohonan Balik Rumah Di Hari Cuti
     </h5>
 
     <form action="proses.php" method="POST">

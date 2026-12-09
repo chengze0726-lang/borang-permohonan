@@ -60,21 +60,52 @@ if ($sebab_permohonan == '') {
 }
 
 // Jika ada error
-if (!empty($error)) {
 
+if (!empty($error)) {
     $_SESSION['error'] = $error;
     $_SESSION['old_data'] = $data;
-
     header("Location: index.php");
     exit();
 }
+
+$conn = new mysqli("localhost", "root", "", "db_permohonan");
+
+if ($conn->connect_error) {
+    die("Database connection failed: " . $conn->connect_error);
+}
+
+$sql = "INSERT INTO permohonan
+        (id, nama_penuh, no_kp, emel, tarikh_permohonan, sebab_permohonan)
+        VALUES (1, ?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+        nama_penuh = VALUES(nama_penuh),
+        no_kp = VALUES(no_kp),
+        emel = VALUES(emel),
+        tarikh_permohonan = VALUES(tarikh_permohonan),
+        sebab_permohonan = VALUES(sebab_permohonan)";
+
+$stmt = $conn->prepare($sql);
+
+$stmt->bind_param(
+    "sssss",
+    $nama_penuh,
+    $no_kp,
+    $emel,
+    $tarikh_permohonan,
+    $sebab_permohonan
+);
+
+$stmt->execute();
+
+$stmt->close();
+$conn->close();
 
 // Jika semua lengkap
 $_SESSION['session_data'] = $data;
 
 setcookie('permohonan', json_encode($data), time() + 300, '/');
 
-header("Location: index.php");
+header("Location: index.php?paparan=session");
 exit();
 
 ?>
