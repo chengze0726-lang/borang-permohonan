@@ -72,6 +72,8 @@ if (!empty($error)) {
 // Jika semua lengkap
 $_SESSION['session_data'] = $data;
 
+setcookie('permohonan', json_encode($data), time() + 300, '/');
+
 header("Location: index.php");
 exit();
 

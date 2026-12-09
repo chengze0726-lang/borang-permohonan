@@ -4,9 +4,21 @@ session_start();
 
 $error = $_SESSION['error'] ?? [];
 
-$data = $_SESSION['old_data']
-        ?? $_SESSION['session_data']
-        ?? [];
+$paparan = $_GET['paparan'] ?? 'session';
+
+if (isset($_SESSION['old_data'])) {
+
+    $data = $_SESSION['old_data'];
+
+} elseif ($paparan === 'cookies') {
+
+    $data = json_decode($_COOKIE['permohonan'] ?? '', true) ?? [];
+
+} else {
+
+    $data = $_SESSION['session_data'] ?? [];
+
+}
 
 unset($_SESSION['error']);
 unset($_SESSION['old_data']);
@@ -51,9 +63,12 @@ function errorMessage($name, $error) {
         </button>
     </form>
 
-    <button type="button" class="btn btn-primary">
+    <form action="index.php" method="GET">
+    <button type="submit" name="paparan"
+            value="cookies" class="btn btn-primary">
         Cookies
     </button>
+    </form>
 
     <button type="button" class="btn btn-primary">
         MySQL
